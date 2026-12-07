@@ -154,7 +154,8 @@ active_files = [
     root / "docs/brief.md",
     *sorted((root / "docs/design").glob("*.md")),
     *sorted((harness / "docs").glob("*.md")),
-    *sorted((provider / "docs").glob("*.md")),
+    # The public dataset survey quotes third-party frame rates and sizes, not hand-sensing claims.
+    *sorted(p for p in (provider / "docs").glob("*.md") if p.name != "dataset-survey.md"),
     *sorted((contracts / "schemas").glob("*.json")),
     *sorted((contracts / "examples").glob("*.json")),
     contracts / "openapi.yaml",
