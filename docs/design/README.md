@@ -356,6 +356,7 @@ PH06 的备选：
 - 公共原因码登记为机读的 `contracts/v1/reason-codes.json`，协议正文附表；提供者私有码用 `x-<组织>/` 命名空间。请求与响应的关联规则改为规范性要求，违反即按不确定的传输失败处理。PH04 发现快照延后。
 - `Timestamp.t` 改为十进制字符串。线上 JSON 遵循 I-JSON：成员名唯一，整数在 ±(2^53−1) 内，数字不携带 binary64 无法保留的精度。正则按 ECMA-262 的可移植子集解释。按 ID 联结的数组按该 ID 唯一。同域省略误差视为 0，跨域须有登记映射。
 - 本次修订发布为 `core-execution` 绑定 `1.0.0-alpha.2`，报文仍为 `protocol_version: 1.0.0`。随后在 policy-harness 修订契约与 Harness Core，再更新 therblig-vla 的契约锁。
+- 2026-12-11 已随 D14 在 policy-harness 落地，标签为 `contracts-v1.0-alpha.2` 与 `kernel-v2`；therblig-vla 的契约锁在其迁移到内核版本时更新。
 
 ### D14 · 执行契约的本体分层
 
@@ -383,6 +384,7 @@ PH06 的备选：
 - 资源种类与信息种类接受现有大写取值或 `<命名空间>/<名称>`；提供者私有取值使用 `x-<组织>/` 前缀。
 - BodyProfile 的 `embodiment_profiles[]` 为可选的版本化 Id 列表，缺省等价于 `physical-body@1`。`SemanticSpec.contact` 改为可选，缺省等价于 `NONE`、`NONE`。无标定来源的 `calibration_rev` 使用保留值 `identity@1`。
 - 契约修订项与 D13 A、B 一并发布为 `core-execution` 绑定 `1.0.0-alpha.2`，报文仍为 `protocol_version: 1.0.0`。policy-harness 先修订契约、协议正文与 Harness Core，并加入第二本体一致性测试；therblig-vla 迁移到内核版本时一次更新契约锁。
+- 2026-12-11 已在 policy-harness 落地，标签为 `contracts-v1.0-alpha.2` 与 `kernel-v2`。
 
 ## 评审顺序与证据
 

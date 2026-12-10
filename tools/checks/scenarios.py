@@ -93,8 +93,9 @@ def contract_data():
     lookup = {
         k: copy.deepcopy(run[k]) for k in ("protocol_version", "invocation_id", "execution_id", "core_evidence")
     }
+    zero_ns = "0" if isinstance(run["admitted_at"]["t"], str) else 0
     lookup.update(
-        status="ADMITTED", checked_at=run["updated_at"], ledger_covered_from=run["admitted_at"] | {"t": 0}
+        status="ADMITTED", checked_at=run["updated_at"], ledger_covered_from=run["admitted_at"] | {"t": zero_ns}
     )
     pending = copy.deepcopy(run)
     pending.update(
